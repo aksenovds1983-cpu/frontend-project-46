@@ -2,24 +2,15 @@
 
 import { parseArgs } from 'node:util';
 import { createRequire } from 'node:module';
+import genDiff from '../index.js';
 
 const require = createRequire(import.meta.url);
 const pkg = require('../package.json');
 
 const options = {
-  help: {
-    type: 'boolean',
-    short: 'h',
-  },
-  version: {
-    type: 'boolean',
-    short: 'V',
-  },
-  format: {
-    type: 'string',
-    short: 'f',
-    default: 'stylish',
-  },
+  help: { type: 'boolean', short: 'h' },
+  version: { type: 'boolean', short: 'V' },
+  format: { type: 'string', short: 'f', default: 'stylish' },
 };
 
 const { values, positionals } = parseArgs({ options, allowPositionals: true });
@@ -50,9 +41,6 @@ if (positionals.length !== 2) {
 }
 
 const [filepath1, filepath2] = positionals;
-const { format } = values;
 
-// Пока просто выводим то, что получили
-console.log('Filepath 1:', filepath1);
-console.log('Filepath 2:', filepath2);
-console.log('Format:', format);
+const diff = genDiff(filepath1, filepath2);
+console.log(diff);
