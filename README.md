@@ -1,4 +1,5 @@
-Вычислитель отличий (JS)
+
+## Вычислитель отличий (JS)
 https://github.com/aksenovds1983-cpu/frontend-project-46/actions/workflows/hexlet-check.yml/badge.svg
 
 Узнаете, как создавать cli приложения, парсить и форматировать данные в json, yaml. Научитесь проектировать архитектуру приложений. А также писать unit-тесты.
@@ -6,34 +7,40 @@ https://github.com/aksenovds1983-cpu/frontend-project-46/actions/workflows/hexle
 Учебный проект Хекслета: https://ru.hexlet.io/programs/frontend
 Как это должно работать: https://asciinema.org/a/Pe6QypnLEmFWssNAjCOJN1iii
 
-Стек
-JavaScript
+## Стек
+- JavaScript
 
-Node.js
+- Node.js
 
-parseArgs (node:util)
+- parseArgs (node:util)
 
-Vitest (для тестов)
+- Vitest (для тестов)
 
-Asciinema (для записи демо)
+- Asciinema (для записи демо)
 
-Установка
-bash
+## Установка
+
+```bash
 git clone https://github.com/aksenovds1983-cpu/frontend-project-46.git
 cd frontend-project-46
 npm install
-Использование
-bash
+```
+
+## Использование
+```bash
 # Показать справку
 gendiff -h
 
 # Сравнить два JSON-файла
 gendiff __fixtures__/file1.json __fixtures__/file2.json
-https://asciinema.org/a/XZSlypTSy1kq1kkm.svg
+```
 
-<details> <summary>Автоматические тесты Хекслета</summary>
+[![asciicast](https://asciinema.org/a/XZSlypTSy1kq1kkm.svg)](https://asciinema.org/a/XZSlypTSy1kq1kkm)
+
+<details> 
+<summary>Автоматические тесты Хекслета</summary>
 Тесты запускаются на каждый коммит. За запуск отвечает файл .github/workflows/hexlet-check.yml — не удаляйте и не переименовывайте ни его, ни репозиторий.
-
 </details>
-О Хекслете
+
+## О Хекслете
 Хекслет — школа программирования: авторские программы обучения с практикой, поддержкой наставников и реальными проектами, которые остаются в резюме. Этот репозиторий — один из таких проектов.
