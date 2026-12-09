@@ -8,7 +8,9 @@
     "gendiff": "bin/gendiff.js"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "vitest run",
+    "test-coverage": "vitest run --coverage",
+    "lint": "eslint ."
   },
   "repository": {
     "type": "git",
@@ -20,5 +22,12 @@
   "bugs": {
     "url": "https://github.com/aksenovds1983-cpu/frontend-project-46/issues"
   },
-  "homepage": "https://github.com/aksenovds1983-cpu/frontend-project-46#readme"
+  "homepage": "https://github.com/aksenovds1983-cpu/frontend-project-46#readme",
+  "devDependencies": {
+    "@vitest/coverage-v8": "^1.6.1",
+    "eslint": "^8.57.1",
+    "eslint-config-airbnb-base": "^15.0.0",
+    "eslint-plugin-import": "^2.32.0",
+    "vitest": "^1.6.1"
+  }
 }
