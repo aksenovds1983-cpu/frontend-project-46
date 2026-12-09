@@ -1,6 +1,7 @@
 
 ## Вычислитель отличий (JS)
-https://github.com/aksenovds1983-cpu/frontend-project-46/actions/workflows/hexlet-check.yml/badge.svg
+[![hexlet-check](https://github.com/aksenovds1983-cpu/frontend-project-46/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/aksenovds1983-cpu/frontend-project-46/actions/workflows/hexlet-check.yml)
+[![CI](https://github.com/aksenovds1983-cpu/frontend-project-46/actions/workflows/ci.yml/badge.svg)](https://github.com/aksenovds1983-cpu/frontend-project-46/actions/workflows/ci.yml)
 
 Узнаете, как создавать cli приложения, парсить и форматировать данные в json, yaml. Научитесь проектировать архитектуру приложений. А также писать unit-тесты.
 
