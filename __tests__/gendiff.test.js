@@ -13,4 +13,12 @@ describe('genDiff', () => {
     const result = genDiff(filepath1, filepath2);
     expect(result).toBe(expected);
   });
+
+  it('should compare two flat YAML files', () => {
+    const filepath1 = getFixturePath('file1.yml');
+    const filepath2 = getFixturePath('file2.yml');
+    const expected = fs.readFileSync(getFixturePath('expected-flat.txt'), 'utf-8').trim();
+    const result = genDiff(filepath1, filepath2);
+    expect(result).toBe(expected);
+  });
 });
