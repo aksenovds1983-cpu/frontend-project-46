@@ -15,3 +15,6 @@ test-coverage:
 
 run:
 	gendiff __fixtures__/file1.json __fixtures__/file2.json
+
+run-yaml:
+	gendiff __fixtures__/file1.yml __fixtures__/file2.yml
