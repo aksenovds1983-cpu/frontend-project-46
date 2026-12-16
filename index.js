@@ -1,16 +1,12 @@
 import getFileData from './src/parsers.js';
 import buildDiff from './src/buildDiff.js';
-import stylish from './src/formatters/stylish.js';
+import format from './src/formatters/index.js';
 
-const genDiff = (filepath1, filepath2, format = 'stylish') => {
+const genDiff = (filepath1, filepath2, formatName = 'stylish') => {
   const data1 = getFileData(filepath1);
   const data2 = getFileData(filepath2);
   const diff = buildDiff(data1, data2);
-
-  if (format === 'stylish') {
-    return stylish(diff);
-  }
-  return stylish(diff);
+  return format(diff, formatName);
 };
 
 export default genDiff;

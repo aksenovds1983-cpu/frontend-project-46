@@ -41,6 +41,5 @@ if (positionals.length !== 2) {
 }
 
 const [filepath1, filepath2] = positionals;
-
-const diff = genDiff(filepath1, filepath2);
+const diff = genDiff(filepath1, filepath2, values.format);
 console.log(diff);
