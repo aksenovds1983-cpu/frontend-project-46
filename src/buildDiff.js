@@ -1,29 +1,29 @@
-// Строит дерево различий для плоских объектов
+const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value);
+
 const buildDiff = (data1, data2) => {
-  // Получаем все уникальные ключи из обоих объектов и сортируем
   const keys = [...new Set([...Object.keys(data1), ...Object.keys(data2)])].sort();
 
-  // Проходим по каждому ключу и определяем тип изменения
   return keys.map((key) => {
     const hasKey1 = Object.prototype.hasOwnProperty.call(data1, key);
     const hasKey2 = Object.prototype.hasOwnProperty.call(data2, key);
+    const value1 = data1[key];
+    const value2 = data2[key];
 
     if (!hasKey2) {
-      // Ключ есть только в первом объекте — удалён
-      return { type: 'removed', key, value: data1[key] };
+      return { type: 'removed', key, value: value1 };
     }
     if (!hasKey1) {
-      // Ключ есть только во втором объекте — добавлен
-      return { type: 'added', key, value: data2[key] };
+      return { type: 'added', key, value: value2 };
     }
-    if (data1[key] !== data2[key]) {
-      // Ключ есть в обоих, но значения разные — изменён
+    if (isObject(value1) && isObject(value2)) {
+      return { type: 'nested', key, children: buildDiff(value1, value2) };
+    }
+    if (value1 !== value2) {
       return {
-        type: 'changed', key, oldValue: data1[key], newValue: data2[key],
+        type: 'changed', key, oldValue: value1, newValue: value2,
       };
     }
-    // Ключ есть в обоих, значения одинаковые — без изменений
-    return { type: 'unchanged', key, value: data1[key] };
+    return { type: 'unchanged', key, value: value1 };
   });
 };
 
